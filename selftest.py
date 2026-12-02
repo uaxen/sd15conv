@@ -38,12 +38,14 @@ ENV = dict(os.environ, SD15CONV_MON_INTERVAL="1", SD15CONV_PREFLIGHT="off", PYTH
 rng = np.random.default_rng(1)
 CONV = ("conv1", "conv2", "conv_shortcut", "proj_in", "proj_out", "conv_in", "conv_out", "downsamplers.0.conv", "upsamplers.0.conv")
 
-
 def shp(hf):
+    if hf.endswith("conv_in"):
+        return (6, 4, 3, 3)            # SD1.x: 4 canais de entrada
+    if hf.endswith(("attn2.to_k", "attn2.to_v")):
+        return (6, 768)                # cross-attention 768
     if hf.endswith(CONV):
         return (6, 5) + ((1, 1) if hf.endswith(("proj_in", "proj_out")) else (3, 3))
     return (6, 5)
-
 
 def make_ckpt(path, seed_unet, seed_vae, seed_clip):
     ck = {}
