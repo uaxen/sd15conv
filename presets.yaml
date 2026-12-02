@@ -1,0 +1,86 @@
+# Calibration prompts extracted from prepare_data.py of the Local Dream toolkit (npuconvertv2).
+# 'default' = default set (anime style); 'realistic' = the one used with --realistic.
+# Each entry generates 1 image per cfg value. Use at least 10 prompts, preferably
+# related to how the model will be used (recommendation of the original script itself).
+default:
+- prompt: masterpiece, best quality, 1girl, solo, school uniform, sailor collar, blue sky, cloud, wind, blowing hair, hand on hat, looking at viewer, smile, sunlight, lens flare, crisp lines,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, bad feet, fused fingers, deformed, disfigured, mutation, extra limbs
+- prompt: 1girl, solo, pink hair, twintails, pink eyes, frills, ribbon, dress, cupcake, sweets, food, eating, puffy sleeves, pastel color, simple background, kawaii, heart hair ornament,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, monochrome, grayscale, zombie, sketch
+- prompt: backlighting, sunset, 1girl, solo, silhouette, standing, looking back, classroom, window, orange sky, emotional, atmospheric, shadow, messy hair, school uniform, glowing hair,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, bad eyes, crossed eyes
+- prompt: masterpiece, best quality, illustration, 1girl, solo, magical girl, holding staff, casting spell, magic circle, glowing particles, dynamic pose, frilled dress, floating hair, starry sky background, vibrant colors,
+  negative: nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, mutation, deformed limbs
+- prompt: face focus, 1girl, solo, beautiful eyes, detailed eyes, blush, shy, looking at viewer, scarf, winter, snow, snowflakes, breath vapor, outdoors, cold, upper body,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, bad proportions, distortion
+- prompt: 1girl, solo, maid, maid headdress, apron, tray, tea set, knee highs, zettai ryouiki, cafe, indoor, table, chair, polite, bowing, long hair, victorian maid,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, bad legs, extra legs
+- prompt: absurdres, highres, 1girl, solo, cyberpunk, mechanical ears, glowing headphones, neon lights, jacket, futuristic city, night, rain, wet street, reflection, cool, chromatic aberration,
+  negative: nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, old, fat, ugly
+- prompt: best quality, 1girl, solo, white swimsuit, bikini, straw hat, beach, ocean, summer, ripples, wet skin, playing water, splash, barefoot, smile, energetic, blue water,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, bad feet, missing toes
+- prompt: 1girl, solo, hoodie, oversized clothes, sitting, floor, gaming, holding controller, headphones, messy room, snacks, chips, screen light, dark room, casual, flat color,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, realistic, photorealistic
+- prompt: masterpiece, 1girl, solo, kimono, floral print, fox ears, fox tail, miko, shrine, torii, cherry blossoms, falling petals, japanese clothes, hair ornament, serene, traditional,
+  negative: nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, multiple tails, bad tail
+- prompt: dutch angle, dynamic pose, 1girl, solo, school uniform, running, toast in mouth, panic, bag, outdoors, street, morning, falling leaves, anime logic, motion blur,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, static, boring
+- prompt: best quality, illustration, 1girl, solo, gothic lolita, black dress, lace, ribbons, red roses, doll, sitting on throne, red eyes, blonde hair, drills, gloomy, dark background,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, bright, sunny, happy
+- prompt: 1girl, solo, glasses, sweater, plaid skirt, library, bookshelf, reading book, holding book, quiet, study, sunlight through window, dust particles, intellectual, braid,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, bad perspective
+- prompt: watercolor (medium), traditional media, 1girl, solo, white dress, flowers, garden, soft focus, dreamy, pastel palette, artistic, sketch style, flower crown, wet on wet,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, 3d, render, cgi
+- prompt: 1girl, solo, cat ears, cat tail, animal ear fluff, bell collar, paw pose, :3, large hands, white background, simple background, full body, cute pose, maid headpiece,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, complex background
+- prompt: masterpiece, best quality, 1girl, solo, night, starry sky, milky way, shooting star, telescope, sitting on grass, looking up, shiny eyes, dark blue theme, beautiful detail,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, noise, grain
+- prompt: absurdres, 1girl, solo, idol, idol clothes, stage, spotlight, singing, microphone, winking, one eye closed, sweat, sparkles, audience, concert, laser lights,
+  negative: nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, ugly face
+- prompt: from side, profile, 1girl, solo, high collar, ponytail, looking away, blue sky, cloud, windy, melancholic, tears, crying, emotional, cinematic composition, close up,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, laughing, smile
+- prompt: best quality, 1girl, solo, elf, pointed ears, archer, green tunic, forest, nature, tree, vines, sunlight, holding bow, hunting, fantasy, cape,
+  negative: nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, modern clothes, cars
+- prompt: 1girl, solo, white background, simple background, character design, t-shirt, jeans, standing, hands in pockets, short hair, bob cut, tomboy, cool, sneaker,
+  negative: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, dress, skirt, girly
+realistic:
+- prompt: masterpiece, best quality, award-winning street photography of a young woman with freckles and curly red hair laughing candidly, cinematic golden hour lighting, soft bokeh background, ultra realistic, detailed skin texture
+  negative: ugly, poorly drawn face, bad anatomy, deformed, disfigured, mutated hands, extra fingers, blurry, out of focus, unrealistic skin texture, jpeg artifacts, signature, watermark, text, painting, cartoon, 3d, render
+- prompt: high-speed action photograph, best quality, a skateboarder frozen mid-air in a skatepark, dynamic motion blur on the background, tack sharp focus, dramatic low-angle perspective, harsh shadows, photorealistic
+  negative: static, posed, blurry subject, worst quality, low quality, motion sickness, bad anatomy, contorted limbs, disfigured, malformed, watermark, text, cartoon, 3d, render, painting
+- prompt: hyperrealistic masterpiece, an evocative black and white portrait of an elderly man, detailed wrinkles and skin texture, looking directly at camera, dramatic chiaroscuro lighting, sharp focus on eyes, 8k
+  negative: color, young, smooth plastic skin, doll, 3d, cgi, render, flat lighting, blurry, worst quality, low quality, disfigured face, poorly drawn eyes
+- prompt: heartwarming and cinematic photo, best quality, a father and his child walking hand-in-hand in an autumn park, seen from behind, beautiful warm backlighting, realistic emotional scene
+  negative: posed, looking at camera, studio lighting, worst quality, bad anatomy, deformed bodies, extra limbs, ugly, blurry, watermark, signature, painting, drawing, anime
+- prompt: atmospheric film still, masterpiece, a musician playing an acoustic guitar in a dimly lit bar, sharp focus on hands, beautiful lens flare from a single spotlight, grainy film texture, photorealistic
+  negative: brightly lit, outdoor, posed, empty stage, worst quality, ugly, bad anatomy, extra fingers, deformed hands, blurry instrument, cartoon, 3d, render
+- prompt: ultra-detailed professional photograph, 8k, a female scientist intently focused on her microscope in a modern laboratory, clean soft lighting, realistic, masterpiece
+  negative: fantasy, futuristic, messy lab, unprofessional attire, ugly, disfigured, bad anatomy, blurry face, worst quality, painting, drawing, render, cgi
+- prompt: vibrant and joyful photograph, masterpiece, diverse friends laughing around a campfire at night, warm firelight on their faces, sparks in the dark sky, candid moment, cinematic, best quality
+  negative: posed, sad, daytime, ugly, blurry faces, worst quality, bad anatomy, distorted faces, watermark, signature, painting, drawing, 3d, render
+- prompt: dynamic full-body photograph, best quality, an athletic woman running on a coastal path at sunrise, her silhouette defined against the glowing sky, backlighting, sense of motion, realistic
+  negative: static, posing, gym, indoor, worst quality, bad anatomy, deformed legs, ugly, blurry subject, painting, drawing, render, cartoon
+- prompt: National Geographic style portrait, masterpiece, a dignified elderly Tibetan woman, detailed weathered skin, wearing beautiful traditional clothing, natural mountain daylight, hyper-detailed
+  negative: young, smooth skin, cartoon, western clothing, studio lighting, worst quality, ugly, blurry, 3d, cgi, render, painting, disfigured face
+- prompt: a realistic and cozy photograph, best quality, a man making pasta, soft morning window light, focus on flour-covered hands, shallow depth of field, film aesthetic, masterpiece
+  negative: clean hands, fake, posed, professional kitchen, dark, ugly, worst quality, bad anatomy, blurry hands, painting, drawing, 3d, cgi, render, cartoon
+- prompt: breathtaking 8k wallpaper, masterpiece, epic landscape photograph of the Scottish Highlands, misty morning, a lone stag on a hill, dramatic god rays, hyperdetailed, photorealistic
+  negative: people, ugly, tiling, poorly drawn, out of frame, blurry, worst quality, low quality, oversaturated colors, jpeg artifacts, painting, cartoon, watermark, text
+- prompt: cinematic interior shot, best quality, a cozy coffee shop with steam rising from a latte, soft window light illuminating dust particles, detailed textures, realistic, masterpiece
+  negative: ugly, noisy, grainy, distorted, dark, blurry, overexposed, worst quality, fake, plastic textures, render, cgi, painting, drawing, cartoon
+- prompt: moody photorealistic image, masterpiece, a neon-lit Tokyo street on a rainy night, vivid reflections on wet asphalt, Blade Runner aesthetic, cinematic, high contrast, 8k
+  negative: dry, daytime, sunny, blurry, worst quality, ugly, oversaturated, dull colors, empty street, painting, drawing, 3d, render, video game
+- prompt: serene long-exposure photograph, best quality, a tropical beach at sunset, milky smooth waves, palm tree silhouettes against a vibrant sky, wide-angle, photorealistic masterpiece
+  negative: stormy, crowded, people, trash, ugly, blurry, noisy, jpeg artifacts, worst quality, harsh lighting, painting, drawing, render, cartoon
+- prompt: professional architectural photography, best quality, a modern minimalist house in a forest, emphasizing clean lines, soft overcast daylight, ultra detailed, realistic, masterpiece
+  negative: distorted perspective, warped lines, unrealistic materials, dirty, messy, cluttered, worst quality, low quality, painting, drawing, cartoon, signature
+- prompt: photo capturing the grand atmosphere of an old library, masterpiece, towering bookshelves, shafts of light through arched windows, scholarly mood, high dynamic range, realistic, best quality
+  negative: empty, modern, messy, ugly, blurry, noisy, worst quality, few books, bright fluorescent lights, painting, drawing, 3d, render, cartoon
+- prompt: majestic ultra-detailed portrait, masterpiece, a Siberian Husky in a snowy landscape, striking blue eyes in sharp focus, detailed fur texture, professional pet photography, realistic
+  negative: ugly, deformed, disfigured, blurry, worst quality, cartoon, anime, painting, drawing, 3d, render, skinny, sick, indoor, bad fur texture
+- prompt: atmospheric photograph, best quality, a vast abandoned industrial warehouse, dramatic light streams from high windows casting long shadows, gritty textures, urban exploration style, masterpiece
+  negative: clean, new, bright, full, cluttered, people, ugly, blurry, worst quality, unrealistic lighting, painting, drawing, 3d, render, cartoon
+- prompt: vibrant street photograph, masterpiece, a bustling farmers market, colorful fresh produce, shallow depth of field on a crate of ripe tomatoes, sunny day, realistic textures, best quality
+  negative: empty, dull, monochrome, indoor, ugly, blurry, worst quality, rotten food, plastic fruit, painting, drawing, 3d, render, cartoon
+- prompt: hyperrealistic minimalist landscape photo, 8k, a vast desert at dawn, soft light on sand dunes, pastel sky, ultra wide-angle, serene masterpiece
+  negative: trees, water, people, animals, ugly, harsh midday lighting, blurry, worst quality, saturated colors, jpeg artifacts, painting, drawing, 3d, render, cartoon

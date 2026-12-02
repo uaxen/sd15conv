@@ -1,0 +1,74 @@
+# sd15conv - configuration of one model. Copy to <name>.yaml and edit.
+#   python3 sd15conv.py plan config.yaml     (see what it will do, runs nothing)
+#   python3 sd15conv.py run  config.yaml     (run / resume)
+
+name: MyModel_ClipSkip1             # model name (letters, digits, _ . -); name of the final .zip
+checkpoint: ~/models/MyModel.safetensors
+clip_skip: 1                        # REQUIRED: must match the model's training
+
+workdir: ~/sd15conv_work            # state and artifacts: <workdir>/<name>/
+cache_dir: ~/sd15conv_cache         # compiled binaries reusable between models (same VAE/UNet)
+toolkit_dir: ~/npuconvertv2         # Local Dream toolkit: export_onnx.py, MNNConvert, tokenizer.json, htp_*.json
+
+# ---- LoRA: merged into the checkpoint BEFORE everything else (Local Dream has no runtime LoRA) --------------
+# Supported formats: kohya (names 'lora_unet_down_blocks_...' or 'lora_unet_input_blocks_...', 'lora_te_...'),
+# with or without 'alpha'. NOT supported (they raise an error): LoHa, LoKr, OFT, DoRA, CP-decomposition.
+loras: []
+#  - path: ~/loras/detail.safetensors
+#    unet: 0.8                      # strength on the UNet (0 = ignore)
+#    text_encoder: 0.8              # strength on the text encoder (0 = ignore); changing this changes the CLIP
+lora_strict: true                   # true = error if any LoRA module does not match the checkpoint
+
+# ---- Generation of the calibration images ----------------------------------------------------------------
+generation:
+  preset: realistic                 # realistic | default | null  (see presets.yaml; 20 prompts each)
+  prompts: []                       # your own prompts, ADDED to the preset (use preset: null for only these)
+  #  - {prompt: "photo of a woman, 85mm, soft light", negative: "blurry, deformed"}
+  cfg: [7]                          # 1 image per (prompt x cfg)
+  steps:                            # denoising steps per image (i = image index, 0-based)
+    mode: cycle                     #   cycle: base - (i % cycle)  -> 28,27,...,20,28,...   (original)
+    base: 28                        #   fixed: value: 20
+    cycle: 9                        #   list:  values: [28, 24, 20]   (uses values[i % len])
+  scheduler: {algorithm_type: dpmsolver++, solver_order: 2, solver_type: midpoint,
+              lower_order_final: true, use_karras_sigmas: true}
+  seed: 1234                        # seed of image i = seed + i (reproducible and resumable)
+  device: auto                      # auto | cpu | cuda | mps (mps: untested)
+  threads: null                     # number of PyTorch threads (null = default)
+  flush_denormal: false             # CPU tuning: benchmark before enabling
+  channels_last: false
+  import_dir: null                  # folder <work>/common/calib_gen/<key> from another run: skips the generation
+
+# ---- Calibration set ---------------------------------------------------------------------------------------
+calibration:
+  unet_samples: 400                 # original: 400. UNet quantization time is ~proportional to this
+  selection: stratified             # stratified (spread over timesteps, includes the extremes) | random
+  max_abs: 7.2                      # discards steps whose maximum |value| is above this (like the original)
+
+# ---- Reuse (cache_dir) -------------------------------------------------------------------------------------
+reuse:
+  vae: donor     # donor  = reuses the compiled VAE if the VAE WEIGHTS are the same (ignores the calibration)
+                 # strict = only if the calibration is also the same ; off = never
+  unet: exact    # exact  = only if UNet+CLIP+generation+selection+options are all the same (e.g. checkpoint with another VAE)
+
+# ---- Backend -----------------------------------------------------------------------------------------------
+backend:
+  name: qnn                         # qnn | mediatek (mediatek: NOT implemented)
+  qnn:
+    sdk_root: /opt/qcom/aistack/qairt/2.28.0.241029
+    tier: min
+    skip_components: []             # e.g. [vae_encoder] (untested: the app may require the encoder)
+    converter_flags: ["-n", "--preserve_io", "layout", "--use_per_channel_quantization",
+                      "--bias_bitwidth", "32", "--act_bitwidth", "16"]
+    lib_target: x86_64-linux-clang
+    heartbeat_s: 120                # how often it prints "still running" + RAM/swap used + free disk
+    smoke_test: false               # true = validates the graph with 1 sample before quantizing (test VM: ~45 min; off by default)
+
+# ---- Checks before starting (preflight) and disk protection ----------------------------------------------
+# Values in GiB. To skip everything: check: false, or  run --skip-preflight, or SD15CONV_PREFLIGHT=off
+preflight:
+  check: true
+  oomd: require                     # require | warn | off : systemd-oomd masked and inactive (run ./prepare.sh)
+  packages: strict                  # strict | warn | off : package versions = the tested ones (requirements-sd15conv.txt)
+  min_ram_swap_gb: 20               # total RAM + swap
+  min_disk_free_gb: 30              # free for a full conversion (when resuming, discounts what the model already uses)
+  disk_stop_gb: 2                   # during a run: below this the step is stopped cleanly (it does not crash)

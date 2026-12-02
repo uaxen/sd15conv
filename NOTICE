@@ -1,0 +1,13 @@
+sd15conv
+Copyright 2026 uaxen.com
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes:
+- UNet name-mapping tables derived from scripts/convert_diffusers_to_original_stable_diffusion.py
+  (diffusers, Copyright Hugging Face Inc., Apache License 2.0);
+- a reimplementation of get_timestep_embedding and fixes to CLIPEncoder written on the basis of the diffusers and
+  transformers versions (Hugging Face, Apache License 2.0).
+
+This product does NOT include or redistribute: the QNN/QAIRT SDK (Qualcomm), the Local Dream toolkit, MNN, or model
+checkpoints. Each one has its own license (see README.md, section "Licenses and notices").
